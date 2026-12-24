@@ -1,0 +1,2749 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>你想知道吴启翔心中最重要的人是谁吗？</title>
+  <meta name="description" content="回答三个关于吴启翔的小问题，并完成跳跳龙挑战，解锁最终秘密答案。" />
+  <style>
+    /* Cohesive light sakura-pink palette */
+    html {
+      --pk-bg: #fff5f8;
+      --pk-surface: #ffffff;
+      --pk-surface-alt: #ffeef3;
+      --pk-border-c: rgba(190, 24, 93, 0.16);
+      --pk-border-soft: rgba(190, 24, 93, 0.1);
+      --pk-fg: #3b1326;
+      --pk-muted: #863358;
+      --pk-accent: #e11d64;
+      --pk-accent-fg: #ffffff;
+      --pk-warm: #f59e0b;
+      --pk-warm-text: #b45309;
+      --pk-ok: #047857;
+      --pk-bad: #be123c;
+      --pk-shadow: 0 22px 52px -24px rgba(190, 24, 93, 0.24), 0 4px 14px -4px rgba(225, 29, 100, 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 205, 222, 0.62) 0%, transparent 42%),
+        radial-gradient(circle at 88% 16%, rgba(255, 224, 210, 0.56) 0%, transparent 38%),
+        radial-gradient(circle at 50% 92%, rgba(252, 214, 232, 0.55) 0%, transparent 46%),
+        var(--pk-bg);
+      background-attachment: fixed;
+      color: var(--pk-fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      overscroll-behavior: none;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 2px solid var(--pk-accent);
+      outline-offset: 2px;
+    }
+
+    /* Ambient floating background decorations */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .float-shape {
+      position: absolute;
+      opacity: 0.2;
+      animation: drift var(--dur, 18s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .float-cloud {
+      background: #ffffff;
+      border-radius: 999px;
+      opacity: 0.78;
+      box-shadow: 0 8px 20px -10px rgba(190, 24, 93, 0.14);
+    }
+
+    .float-cloud::before, .float-cloud::after {
+      content: "";
+      position: absolute;
+      background: inherit;
+      border-radius: 999px;
+    }
+
+    .float-cloud::before {
+      width: 48%;
+      height: 135%;
+      left: 16%;
+      top: -55%;
+    }
+
+    .float-cloud::after {
+      width: 38%;
+      height: 110%;
+      right: 14%;
+      top: -38%;
+    }
+
+    .float-star {
+      color: #f59e0b;
+      opacity: 0.42;
+      animation: twinkle var(--dur, 4.5s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .float-dot {
+      border-radius: 999px;
+      background: #f472b6;
+      opacity: 0.28;
+    }
+
+    .float-heart {
+      color: #fb7185;
+      opacity: 0.36;
+      animation: twinkle var(--dur, 5s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .intro-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .intro-nudge {
+      min-height: 20px;
+      font-size: 12px;
+      color: #e11d48;
+      font-weight: 600;
+      margin-top: -6px;
+    }
+
+    @keyframes drift {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      50% { transform: translate3d(18px, -14px, 0) rotate(6deg); }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { transform: scale(0.78) rotate(0deg); opacity: 0.18; }
+      50% { transform: scale(1.18) rotate(18deg); opacity: 0.48; }
+    }
+
+    /* Fullscreen confetti canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* App Shell */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 18px 14px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 2px 2px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: var(--pk-accent);
+      color: var(--pk-accent-fg);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px -8px var(--pk-accent);
+      animation: gentleHop 3.2s ease-in-out infinite;
+    }
+
+    @keyframes gentleHop {
+      0%, 82%, 100% { transform: translateY(0) rotate(0deg); }
+      88% { transform: translateY(-5px) rotate(-5deg); }
+      94% { transform: translateY(0) rotate(2deg); }
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--pk-muted);
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .chip-btn {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--pk-border-c);
+      background: var(--pk-surface);
+      color: var(--pk-fg);
+      font-size: 12px;
+      font-weight: 550;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.14s ease, background-color 0.16s ease, border-color 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .chip-btn:hover {
+      background: var(--pk-surface-alt);
+    }
+
+    .chip-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Stepper */
+    .stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--pk-surface);
+      border: 1px solid var(--pk-border-soft);
+      border-radius: 14px;
+      padding: 10px 14px;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--pk-muted);
+      white-space: nowrap;
+      transition: color 0.25s ease;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: var(--pk-surface-alt);
+      border: 1px solid var(--pk-border-c);
+      color: var(--pk-muted);
+      transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .step.is-active {
+      color: var(--pk-fg);
+    }
+
+    .step.is-active .step-num {
+      background: var(--pk-accent);
+      border-color: var(--pk-accent);
+      color: var(--pk-accent-fg);
+      transform: scale(1.08);
+    }
+
+    .step.is-done {
+      color: var(--pk-ok);
+    }
+
+    .step.is-done .step-num {
+      background: var(--pk-ok);
+      border-color: var(--pk-ok);
+      color: #ffffff;
+    }
+
+    .step-line {
+      flex: 1;
+      height: 3px;
+      border-radius: 999px;
+      background: var(--pk-surface-alt);
+      overflow: hidden;
+      min-width: 18px;
+    }
+
+    .step-line-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--pk-accent);
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .step-line-fill.is-full {
+      width: 100%;
+      background: var(--pk-ok);
+    }
+
+    /* Main Stage Card */
+    .stage-card {
+      background: var(--pk-surface);
+      border: 1px solid var(--pk-border-c);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: var(--pk-shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.is-visible {
+      display: block;
+      animation: panelEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes panelEnter {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 22px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 650;
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.16s ease, background-color 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-primary {
+      background: var(--pk-accent);
+      color: var(--pk-accent-fg);
+      box-shadow: 0 10px 22px -12px var(--pk-accent);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--pk-surface-alt);
+      border: 1px solid var(--pk-border-c);
+      color: var(--pk-fg);
+    }
+
+    .btn-secondary:hover {
+      opacity: 0.88;
+    }
+
+    /* Stage 0: Intro */
+    .intro-wrap {
+      text-align: center;
+      padding: 12px 6px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .mascot-stage {
+      width: 112px;
+      height: 92px;
+      border-radius: 24px;
+      background: color-mix(in srgb, var(--pk-accent) 10%, var(--pk-surface-alt));
+      border: 1px solid color-mix(in srgb, var(--pk-accent) 22%, transparent);
+      display: grid;
+      place-items: center;
+      position: relative;
+      animation: floatCard 3.6s ease-in-out infinite;
+    }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .mascot-svg {
+      animation: dinoBob 1.1s ease-in-out infinite;
+    }
+
+    @keyframes dinoBob {
+      0%, 100% { transform: translateY(0) scaleY(1); }
+      50% { transform: translateY(-4px) scaleY(1.03); }
+    }
+
+    .intro-title {
+      margin: 0;
+      font-size: clamp(24px, 5vw, 30px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+
+    .intro-desc {
+      margin: 0;
+      color: var(--pk-muted);
+      font-size: 14px;
+      font-weight: 500;
+      max-width: 460px;
+      line-height: 1.7;
+    }
+
+    .intro-desc strong {
+      color: var(--pk-accent);
+      font-weight: 700;
+    }
+
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      max-width: 520px;
+      margin: 4px 0 6px;
+    }
+
+    .road-item {
+      padding: 12px 8px;
+      border-radius: 14px;
+      background: var(--pk-surface-alt);
+      border: 1px solid var(--pk-border-soft);
+      text-align: center;
+    }
+
+    .road-icon {
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .road-label {
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .road-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--pk-muted);
+      margin-top: 2px;
+    }
+
+    /* Stage 1: Quiz */
+    .quiz-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .q-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--pk-accent);
+      background: color-mix(in srgb, var(--pk-accent) 12%, transparent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .q-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .q-dot {
+      width: 24px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--pk-surface-alt);
+      border: 1px solid var(--pk-border-soft);
+      transition: all 0.3s ease;
+    }
+
+    .q-dot.is-current {
+      background: var(--pk-accent);
+      border-color: var(--pk-accent);
+      width: 34px;
+    }
+
+    .q-dot.is-done {
+      background: var(--pk-ok);
+      border-color: var(--pk-ok);
+    }
+
+    .quiz-card-body {
+      animation: slideIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(18px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .q-title {
+      margin: 0 0 18px;
+      font-size: clamp(18px, 3.6vw, 22px);
+      font-weight: 720;
+      letter-spacing: -0.02em;
+      line-height: 1.4;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: 13px;
+      border: 1.5px solid var(--pk-border-c);
+      background: var(--pk-bg);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 550;
+      transition: transform 0.14s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--pk-accent);
+      background: var(--pk-surface-alt);
+      transform: translateY(-1px);
+    }
+
+    .opt-btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .opt-key {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--pk-surface);
+      border: 1px solid var(--pk-border-c);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--pk-muted);
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+
+    .opt-btn.is-correct {
+      border-color: var(--pk-ok);
+      background: color-mix(in srgb, var(--pk-ok) 12%, var(--pk-surface));
+      animation: popCorrect 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .opt-btn.is-correct .opt-key {
+      background: var(--pk-ok);
+      border-color: var(--pk-ok);
+      color: #ffffff;
+    }
+
+    .opt-btn.is-wrong {
+      border-color: var(--pk-bad);
+      background: color-mix(in srgb, var(--pk-bad) 10%, var(--pk-surface));
+      animation: shakeX 0.38s ease;
+    }
+
+    .opt-btn.is-wrong .opt-key {
+      background: var(--pk-bad);
+      border-color: var(--pk-bad);
+      color: #ffffff;
+    }
+
+    @keyframes popCorrect {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.025); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      45% { transform: translateX(7px); }
+      70% { transform: translateX(-4px); }
+      88% { transform: translateX(3px); }
+    }
+
+    .quiz-feedback {
+      margin-top: 14px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .fb-text {
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--pk-surface-alt);
+      color: var(--pk-muted);
+      flex: 1;
+      transition: all 0.2s ease;
+    }
+
+    .fb-text.is-ok {
+      background: color-mix(in srgb, var(--pk-ok) 14%, transparent);
+      color: var(--pk-ok);
+      font-weight: 600;
+    }
+
+    .fb-text.is-bad {
+      background: color-mix(in srgb, var(--pk-bad) 12%, transparent);
+      color: var(--pk-bad);
+      font-weight: 550;
+    }
+
+    .hint-toggle {
+      font-size: 12px;
+      color: var(--pk-muted);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      white-space: nowrap;
+      padding: 4px 6px;
+    }
+
+    .hint-toggle:hover {
+      color: var(--pk-fg);
+    }
+
+    /* Stage 2: Dino Game */
+    .dino-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .dino-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+    }
+
+    .dino-scores {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--pk-muted);
+    }
+
+    .dino-scores strong {
+      color: var(--pk-fg);
+      font-size: 15px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+      margin-left: 3px;
+    }
+
+    .dino-scores strong.is-goal {
+      color: var(--pk-warm-text);
+    }
+
+    .progress-wrap {
+      margin-bottom: 12px;
+    }
+
+    .progress-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--pk-surface-alt);
+      border: 1px solid var(--pk-border-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--pk-accent), var(--pk-warm));
+      transition: width 0.14s ease-out;
+    }
+
+    .progress-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--pk-muted);
+      margin-top: 5px;
+    }
+
+    .dino-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 5 / 2;
+      min-height: 175px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--pk-border-c);
+      background: var(--pk-surface-alt);
+      cursor: pointer;
+    }
+
+    #dinoCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .dino-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px;
+      text-align: center;
+      background: color-mix(in srgb, var(--pk-bg) 52%, transparent);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+    }
+
+    .dino-overlay.is-hidden {
+      display: none;
+    }
+
+    .dino-overlay-card {
+      background: var(--pk-surface);
+      border: 1px solid var(--pk-border-c);
+      border-radius: 14px;
+      padding: 14px 20px;
+      box-shadow: var(--pk-shadow);
+      max-width: 290px;
+    }
+
+    .dino-overlay-title {
+      font-size: 16px;
+      font-weight: 750;
+      margin: 0 0 4px;
+    }
+
+    .dino-overlay-sub {
+      font-size: 12px;
+      color: var(--pk-muted);
+      margin: 0 0 12px;
+      line-height: 1.5;
+    }
+
+    .dino-controls {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .key-hint {
+      font-size: 12px;
+      color: var(--pk-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--pk-border-c);
+      background: var(--pk-surface-alt);
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--pk-fg);
+    }
+
+    .touch-btns {
+      display: flex;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .touch-btn {
+      height: 40px;
+      min-width: 78px;
+      padding: 0 14px;
+      border-radius: 11px;
+      border: 1px solid var(--pk-border-c);
+      background: var(--pk-surface-alt);
+      font-size: 13px;
+      font-weight: 650;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.1s ease, background-color 0.12s ease;
+    }
+
+    .touch-btn:active {
+      transform: scale(0.94);
+    }
+
+    .touch-btn.is-jump {
+      background: var(--pk-accent);
+      border-color: var(--pk-accent);
+      color: var(--pk-accent-fg);
+    }
+
+    /* Stage 3: Unlock & Envelope Reveal */
+    .unlock-wrap {
+      text-align: center;
+      padding: 12px 6px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .unlock-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--pk-warm-text);
+      text-transform: uppercase;
+    }
+
+    .envelope-box {
+      width: 148px;
+      height: 108px;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: floatCard 3s ease-in-out infinite;
+    }
+
+    .envelope-box:hover {
+      transform: scale(1.06);
+    }
+
+    .env-body {
+      position: absolute;
+      inset: 14px 0 0;
+      border-radius: 12px;
+      background: color-mix(in srgb, var(--pk-warm) 16%, var(--pk-surface-alt));
+      border: 1.5px solid color-mix(in srgb, var(--pk-warm) 55%, var(--pk-border-c));
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .env-body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(155deg, transparent 49%, color-mix(in srgb, var(--pk-warm) 22%, transparent) 50%);
+    }
+
+    .env-flap {
+      position: absolute;
+      top: 14px;
+      left: 0;
+      right: 0;
+      height: 52px;
+      background: color-mix(in srgb, var(--pk-warm) 28%, var(--pk-surface));
+      border: 1.5px solid color-mix(in srgb, var(--pk-warm) 55%, var(--pk-border-c));
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 3;
+    }
+
+    .env-seal {
+      position: absolute;
+      left: 50%;
+      top: 56px;
+      transform: translate(-50%, -50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--pk-warm);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.45);
+      z-index: 4;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .env-letter {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      top: 24px;
+      height: 68px;
+      border-radius: 8px;
+      background: var(--pk-surface);
+      border: 1px solid var(--pk-border-c);
+      z-index: 1;
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) 0.12s;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--pk-accent);
+    }
+
+    .envelope-box.is-open .env-flap {
+      transform: rotateX(180deg);
+      z-index: 0;
+    }
+
+    .envelope-box.is-open .env-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.4);
+    }
+
+    .envelope-box.is-open .env-letter {
+      transform: translateY(-28px);
+      z-index: 4;
+    }
+
+    .answer-card {
+      width: 100%;
+      max-width: 520px;
+      padding: 22px 20px;
+      border-radius: 16px;
+      background: color-mix(in srgb, var(--pk-accent) 6%, var(--pk-surface-alt));
+      border: 1.5px solid color-mix(in srgb, var(--pk-accent) 32%, var(--pk-border-c));
+      text-align: center;
+      display: none;
+    }
+
+    .answer-card.is-revealed {
+      display: block;
+      animation: revealPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes revealPop {
+      from { opacity: 0; transform: translateY(18px) scale(0.94); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .answer-title {
+      margin: 0 0 8px;
+      font-size: clamp(20px, 4vw, 24px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--pk-accent);
+    }
+
+    .answer-body {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--pk-fg);
+      white-space: pre-wrap;
+    }
+
+    .unlock-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .u-stat {
+      padding: 10px 8px;
+      border-radius: 12px;
+      background: var(--pk-surface-alt);
+      border: 1px solid var(--pk-border-soft);
+    }
+
+    .u-stat-val {
+      font-size: 16px;
+      font-weight: 750;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .u-stat-label {
+      font-size: 12px;
+      color: var(--pk-muted);
+      margin-top: 2px;
+    }
+
+    .unlock-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    /* Customizer Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(74, 31, 51, 0.36);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--pk-surface);
+      border: 1px solid var(--pk-border-c);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--pk-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--pk-border-soft);
+      padding-bottom: 10px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 750;
+    }
+
+    .field-group {
+      border: 1px solid var(--pk-border-soft);
+      border-radius: 12px;
+      padding: 12px;
+      background: var(--pk-bg);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field-group-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--pk-accent);
+    }
+
+    .field-label {
+      font-size: 12px;
+      color: var(--pk-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-input, .field-textarea, .field-select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--pk-border-c);
+      background: var(--pk-surface);
+      font-size: 13px;
+    }
+
+    .field-textarea {
+      min-height: 68px;
+      resize: vertical;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .modal-foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      border-top: 1px solid var(--pk-border-soft);
+      padding-top: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--pk-fg);
+      color: var(--pk-bg);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.is-show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (min-width: 560px) {
+      .stage-card {
+        padding: 30px 28px;
+      }
+      .options-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .step-text {
+        display: none;
+      }
+      .brand-sub {
+        display: none;
+      }
+      .roadmap {
+        grid-template-columns: 1fr;
+      }
+      .field-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Decorative animated background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="float-shape float-cloud" style="width:92px;height:26px;top:9%;left:4%;--dur:22s;"></div>
+    <div class="float-shape float-cloud" style="width:74px;height:22px;top:16%;right:7%;--dur:19s;--delay:-6s;"></div>
+    <div class="float-shape float-cloud" style="width:110px;height:30px;bottom:14%;left:10%;--dur:26s;--delay:-9s;"></div>
+    <div class="float-shape float-dot" style="width:10px;height:10px;top:28%;left:12%;--dur:12s;"></div>
+    <div class="float-shape float-dot" style="width:14px;height:14px;bottom:26%;right:12%;--dur:15s;--delay:-4s;"></div>
+    <svg class="float-shape float-star" style="top:12%;left:26%;width:18px;height:18px;--dur:4.2s;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/></svg>
+    <svg class="float-shape float-star" style="top:24%;right:20%;width:14px;height:14px;--dur:5.4s;--delay:-2s;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/></svg>
+    <svg class="float-shape float-star" style="bottom:20%;left:22%;width:16px;height:16px;--dur:4.8s;--delay:-1.2s;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/></svg>
+    <svg class="float-shape float-star" style="bottom:32%;right:24%;width:12px;height:12px;--dur:3.9s;--delay:-3s;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/></svg>
+    <svg class="float-shape float-heart" style="top:18%;left:8%;width:16px;height:16px;--dur:5.1s;--delay:-0.8s;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+    <svg class="float-shape float-heart" style="bottom:16%;right:8%;width:18px;height:18px;--dur:4.6s;--delay:-2.2s;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+    <svg class="float-shape float-heart" style="top:46%;right:5%;width:12px;height:12px;--dur:5.8s;--delay:-1.4s;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+  </div>
+
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 3h5a2 2 0 0 1 2 2v3h-4l-1 4-3 1-1 4H8l-2 3" />
+            <circle cx="17" cy="6" r="1" fill="currentColor" stroke="none" />
+            <path d="M4 13c1 0 2 1 3 1" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">吴启翔的秘密闯关</div>
+          <div class="brand-sub">答对 3 题 + 跳跳龙达标解锁答案</div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="soundToggleBtn" class="chip-btn" type="button" title="切换音效">
+          <span id="soundText">音效 开</span>
+        </button>
+        <button id="editBtn" class="chip-btn" type="button">
+          自定义题目
+        </button>
+      </div>
+    </header>
+
+    <!-- Progress Stepper -->
+    <nav class="stepper" aria-label="闯关进度">
+      <div class="step" id="stepQuiz">
+        <span class="step-num">1</span>
+        <span class="step-text">回答三题</span>
+      </div>
+      <div class="step-line"><div class="step-line-fill" id="line1"></div></div>
+      <div class="step" id="stepDino">
+        <span class="step-num">2</span>
+        <span class="step-text">跳跳龙挑战</span>
+      </div>
+      <div class="step-line"><div class="step-line-fill" id="line2"></div></div>
+      <div class="step" id="stepUnlock">
+        <span class="step-num">3</span>
+        <span class="step-text">解锁答案</span>
+      </div>
+    </nav>
+
+    <!-- Main Interactive Stage -->
+    <main class="stage-card">
+      <!-- Intro Panel -->
+      <section class="panel is-visible" id="panelIntro">
+        <div class="intro-wrap">
+          <div class="mascot-stage" aria-hidden="true">
+            <svg class="mascot-svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+              <!-- cute stylized dino -->
+              <rect x="28" y="8" width="24" height="18" rx="6" fill="var(--pk-accent)" />
+              <rect x="38" y="13" width="4" height="4" rx="1.5" fill="var(--pk-accent-fg)" />
+              <rect x="44" y="21" width="8" height="3" rx="1.5" fill="var(--pk-accent-fg)" opacity="0.55" />
+              <rect x="20" y="22" width="22" height="22" rx="7" fill="var(--pk-accent)" />
+              <path d="M20 30L9 26C8 31 11 37 20 38V30Z" fill="var(--pk-accent)" />
+              <rect x="40" y="29" width="7" height="4" rx="2" fill="var(--pk-accent)" />
+              <rect x="23" y="42" width="6" height="13" rx="3" fill="var(--pk-accent)" />
+              <rect x="33" y="42" width="6" height="11" rx="3" fill="var(--pk-accent)" />
+              <ellipse cx="30" cy="57" rx="16" ry="3" fill="var(--pk-fg)" opacity="0.12" />
+            </svg>
+          </div>
+
+          <h1 class="intro-title">你想知道吴启翔心中<br />最重要的人是谁吗？</h1>
+          <p class="intro-desc">
+            先答对关于他的 <strong>3 个小问题</strong>，再带小恐龙跑到 <strong id="introTargetText">200 分</strong>，藏在信封里的最终答案就会为你打开～
+          </p>
+
+          <div class="roadmap">
+            <div class="road-item">
+              <div class="road-icon">✦</div>
+              <div class="road-label">第一关 · 问答</div>
+              <div class="road-sub">答对 3 道题</div>
+            </div>
+            <div class="road-item">
+              <div class="road-icon">🦖</div>
+              <div class="road-label">第二关 · 跳跳龙</div>
+              <div class="road-sub" id="roadGoalSub">目标 200 分</div>
+            </div>
+            <div class="road-item">
+              <div class="road-icon">💌</div>
+              <div class="road-label">第三关 · 揭晓</div>
+              <div class="road-sub">拆开最终答案</div>
+            </div>
+          </div>
+
+          <div class="intro-cta-row">
+            <button id="beginBtn" class="btn btn-primary" type="button">
+              想！快告诉我 →
+            </button>
+            <button id="noBtn" class="btn btn-secondary" type="button">
+              不想
+            </button>
+          </div>
+          <div id="introNudge" class="intro-nudge" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- Quiz Panel -->
+      <section class="panel" id="panelQuiz">
+        <div class="quiz-meta">
+          <span class="q-badge" id="qBadge">QUESTION 1 / 3</span>
+          <div class="q-dots" id="qDots" aria-hidden="true">
+            <span class="q-dot is-current"></span>
+            <span class="q-dot"></span>
+            <span class="q-dot"></span>
+          </div>
+        </div>
+
+        <div class="quiz-card-body" id="quizBody">
+          <h2 class="q-title" id="qTitle">题目加载中...</h2>
+          <div class="options-grid" id="optionsGrid"></div>
+        </div>
+
+        <div class="quiz-feedback">
+          <div class="fb-text" id="fbText">请选择你认为正确的选项，答错也可以无限重试。</div>
+          <button id="hintBtn" class="hint-toggle" type="button">看个提示</button>
+        </div>
+      </section>
+
+      <!-- Dino Game Panel -->
+      <section class="panel" id="panelDino">
+        <div class="dino-header">
+          <h2 class="dino-title">第二关 · 跳跳龙冲刺</h2>
+          <div class="dino-scores">
+            <span>当前<strong id="dinoScoreEl">0</strong></span>
+            <span>最高<strong id="dinoBestEl">0</strong></span>
+            <span>目标<strong id="dinoGoalEl" class="is-goal">200</strong></span>
+          </div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-track">
+            <div class="progress-fill" id="dinoProgressFill"></div>
+          </div>
+          <div class="progress-meta">
+            <span id="dinoProgressLabel">距离解锁最终答案还差 200 分</span>
+            <span id="dinoPercentLabel">0%</span>
+          </div>
+        </div>
+
+        <div class="dino-stage" id="dinoStage">
+          <canvas id="dinoCanvas" aria-label="跳跳龙小游戏画布"></canvas>
+
+          <div class="dino-overlay" id="dinoStartOverlay">
+            <div class="dino-overlay-card">
+              <div class="dino-overlay-title">问答通关！轮到小恐龙上场</div>
+              <div class="dino-overlay-sub">
+                躲开仙人掌与飞鸟，吃金色小星额外 <strong>+15</strong> 分。<br />达到 <strong id="overlayGoalText">200</strong> 分立即解锁答案。
+              </div>
+              <button id="dinoStartBtn" class="btn btn-primary" type="button" style="height:38px;padding:0 18px;font-size:13px;">开始奔跑</button>
+            </div>
+          </div>
+
+          <div class="dino-overlay is-hidden" id="dinoOverOverlay">
+            <div class="dino-overlay-card">
+              <div class="dino-overlay-title" style="color:var(--pk-bad);">撞到啦，差一点点！</div>
+              <div class="dino-overlay-sub" id="dinoOverSub">本次跑了 0 分，再试一次肯定行！</div>
+              <button id="dinoRetryBtn" class="btn btn-primary" type="button" style="height:38px;padding:0 18px;font-size:13px;">再跳一次</button>
+            </div>
+          </div>
+
+          <div class="dino-overlay is-hidden" id="dinoWinOverlay">
+            <div class="dino-overlay-card">
+              <div class="dino-overlay-title" style="color:var(--pk-ok);">达成目标！</div>
+              <div class="dino-overlay-sub">正在为你拆开最终答案...</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dino-controls">
+          <div class="key-hint">
+            <span><kbd>空格</kbd> / <kbd>↑</kbd> 跳跃</span>
+            <span><kbd>↓</kbd> 蹲下躲飞鸟</span>
+          </div>
+          <div class="touch-btns">
+            <button id="duckBtn" class="touch-btn" type="button">蹲下</button>
+            <button id="jumpBtn" class="touch-btn is-jump" type="button">跳跃 ↑</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Unlock Panel -->
+      <section class="panel" id="panelUnlock">
+        <div class="unlock-wrap">
+          <div class="unlock-kicker">ALL STAGES CLEARED</div>
+          <h2 class="intro-title" style="font-size:clamp(22px,4.5vw,28px);" id="unlockHeading">恭喜全部通关！点击拆开最终答案</h2>
+
+          <div class="envelope-box" id="envelopeBox" role="button" tabindex="0" aria-label="点击打开最终答案信封">
+            <div class="env-letter">最终答案</div>
+            <div class="env-body"></div>
+            <div class="env-flap"></div>
+            <div class="env-seal">★</div>
+          </div>
+
+          <div class="answer-card" id="answerCard">
+            <h3 class="answer-title" id="finalTitleEl">最终答案</h3>
+            <p class="answer-body" id="finalBodyEl"></p>
+          </div>
+
+          <div class="unlock-stats">
+            <div class="u-stat">
+              <div class="u-stat-val">3 / 3</div>
+              <div class="u-stat-label">问答全对</div>
+            </div>
+            <div class="u-stat">
+              <div class="u-stat-val" id="unlockBestEl">200</div>
+              <div class="u-stat-label">跳跳龙得分</div>
+            </div>
+            <div class="u-stat">
+              <div class="u-stat-val" id="unlockTimeEl">0s</div>
+              <div class="u-stat-label">通关用时</div>
+            </div>
+          </div>
+
+          <div class="unlock-actions">
+            <button id="replayDinoBtn" class="btn btn-primary" type="button">再玩跳跳龙</button>
+            <button id="restartAllBtn" class="btn btn-secondary" type="button">从头重玩</button>
+            <button id="editFromEndBtn" class="btn btn-secondary" type="button">改成我的题目</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Custom Editor Modal -->
+  <div class="modal-backdrop" id="editorModal" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 class="modal-title" id="editorTitle">自定义三道题与最终答案</h2>
+        <button id="closeEditorBtn" class="chip-btn" type="button">关闭</button>
+      </div>
+
+      <div id="editorFields" style="display:flex;flex-direction:column;gap:12px;"></div>
+
+      <div class="modal-foot">
+        <button id="resetDefaultBtn" class="chip-btn" type="button">恢复默认</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="copyShareBtn" class="chip-btn" type="button">复制分享链接</button>
+          <button id="saveEditorBtn" class="btn btn-primary" type="button" style="height:34px;padding:0 16px;font-size:12px;">保存并应用</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status">已保存</div>
+
+  <script>
+    (() => {
+      const CONFIG_KEY = 'dino_quiz_unlock_cfg_v2';
+      const BEST_KEY = 'dino_quiz_unlock_best_v1';
+
+      const DEFAULT_CONFIG = {
+        targetScore: 200,
+        finalTitle: '吴启翔心中最重要的人',
+        finalBody: '当然是最喜欢宇宙超级无敌美少女江泞悦',
+        questions: [
+          {
+            q: '吴启翔的生日什么时候？',
+            options: ['八月三号', '十一月十一号', '七月八号', '四月十三'],
+            answer: 3,
+            hint: '再好好回忆一下春天里的那个特别日子～',
+          },
+          {
+            q: '吴启翔最喜欢什么口味？',
+            options: ['酸', '甜', '辣', '咸'],
+            answer: 2,
+            hint: '想想他平时点菜最爱哪种过瘾的味道～',
+          },
+          {
+            q: '吴启翔最喜欢饭后吃点什么？',
+            options: ['火鸡面', '小甜品', '螺蛳粉', '糖葫芦'],
+            answer: 1,
+            hint: '吃完正餐总想来点甜甜的小收尾～',
+          },
+        ],
+      };
+
+      // Safe storage helpers
+      function readJSON(key, fb) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fb;
+        } catch {
+          return fb;
+        }
+      }
+      function writeJSON(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+      }
+
+      // Optional URL hash config loader (#cfg=base64url)
+      function loadHashConfig() {
+        try {
+          const m = location.hash.match(/cfg=([^&]+)/);
+          if (!m) return null;
+          const b64 = m[1].replace(/-/g, '+').replace(/_/g, '/');
+          const bin = atob(b64);
+          const bytes = Uint8Array.from(bin, ch => ch.charCodeAt(0));
+          const parsed = JSON.parse(new TextDecoder().decode(bytes));
+          if (parsed && Array.isArray(parsed.questions) && parsed.questions.length === 3) {
+            return parsed;
+          }
+        } catch {}
+        return null;
+      }
+
+      function encodeHashConfig(cfg) {
+        const bytes = new TextEncoder().encode(JSON.stringify(cfg));
+        let bin = '';
+        bytes.forEach(b => bin += String.fromCharCode(b));
+        return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      }
+
+      function normalizeConfig(raw) {
+        const base = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+        if (!raw || typeof raw !== 'object') return base;
+        base.targetScore = Math.max(50, Math.min(2000, Number(raw.targetScore) || 200));
+        base.finalTitle = String(raw.finalTitle || base.finalTitle).slice(0, 60);
+        base.finalBody = String(raw.finalBody || base.finalBody).slice(0, 500);
+        if (Array.isArray(raw.questions) && raw.questions.length === 3) {
+          base.questions = raw.questions.map((item, idx) => {
+            const def = DEFAULT_CONFIG.questions[idx];
+            const opts = Array.isArray(item.options) && item.options.length === 4
+              ? item.options.map((o, i) => String(o || def.options[i]))
+              : def.options;
+            const ans = Math.max(0, Math.min(3, Number(item.answer) || 0));
+            return {
+              q: String(item.q || def.q),
+              options: opts,
+              answer: ans,
+              hint: String(item.hint || def.hint),
+            };
+          });
+        }
+        return base;
+      }
+
+      let config = normalizeConfig(loadHashConfig() || readJSON(CONFIG_KEY, null));
+      let bestScore = Number(readJSON(BEST_KEY, 0)) || 0;
+      let soundEnabled = true;
+      let runStartTime = 0;
+      let clearSeconds = 0;
+      let lastDinoScore = 0;
+
+      // DOM elements
+      const panelIntro = document.getElementById('panelIntro');
+      const panelQuiz = document.getElementById('panelQuiz');
+      const panelDino = document.getElementById('panelDino');
+      const panelUnlock = document.getElementById('panelUnlock');
+      const panels = [panelIntro, panelQuiz, panelDino, panelUnlock];
+
+      const stepQuiz = document.getElementById('stepQuiz');
+      const stepDino = document.getElementById('stepDino');
+      const stepUnlock = document.getElementById('stepUnlock');
+      const line1 = document.getElementById('line1');
+      const line2 = document.getElementById('line2');
+
+      const introTargetText = document.getElementById('introTargetText');
+      const roadGoalSub = document.getElementById('roadGoalSub');
+      const beginBtn = document.getElementById('beginBtn');
+      const soundToggleBtn = document.getElementById('soundToggleBtn');
+      const soundText = document.getElementById('soundText');
+
+      // Quiz DOM
+      const qBadge = document.getElementById('qBadge');
+      const qDots = Array.from(document.querySelectorAll('#qDots .q-dot'));
+      const quizBody = document.getElementById('quizBody');
+      const qTitle = document.getElementById('qTitle');
+      const optionsGrid = document.getElementById('optionsGrid');
+      const fbText = document.getElementById('fbText');
+      const hintBtn = document.getElementById('hintBtn');
+
+      // Dino DOM
+      const dinoStage = document.getElementById('dinoStage');
+      const dinoCanvas = document.getElementById('dinoCanvas');
+      const dCtx = dinoCanvas.getContext('2d');
+      const dinoScoreEl = document.getElementById('dinoScoreEl');
+      const dinoBestEl = document.getElementById('dinoBestEl');
+      const dinoGoalEl = document.getElementById('dinoGoalEl');
+      const dinoProgressFill = document.getElementById('dinoProgressFill');
+      const dinoProgressLabel = document.getElementById('dinoProgressLabel');
+      const dinoPercentLabel = document.getElementById('dinoPercentLabel');
+      const dinoStartOverlay = document.getElementById('dinoStartOverlay');
+      const dinoOverOverlay = document.getElementById('dinoOverOverlay');
+      const dinoWinOverlay = document.getElementById('dinoWinOverlay');
+      const overlayGoalText = document.getElementById('overlayGoalText');
+      const dinoOverSub = document.getElementById('dinoOverSub');
+      const dinoStartBtn = document.getElementById('dinoStartBtn');
+      const dinoRetryBtn = document.getElementById('dinoRetryBtn');
+      const jumpBtn = document.getElementById('jumpBtn');
+      const duckBtn = document.getElementById('duckBtn');
+
+      // Unlock DOM
+      const unlockHeading = document.getElementById('unlockHeading');
+      const envelopeBox = document.getElementById('envelopeBox');
+      const answerCard = document.getElementById('answerCard');
+      const finalTitleEl = document.getElementById('finalTitleEl');
+      const finalBodyEl = document.getElementById('finalBodyEl');
+      const unlockBestEl = document.getElementById('unlockBestEl');
+      const unlockTimeEl = document.getElementById('unlockTimeEl');
+      const replayDinoBtn = document.getElementById('replayDinoBtn');
+      const restartAllBtn = document.getElementById('restartAllBtn');
+      const editFromEndBtn = document.getElementById('editFromEndBtn');
+
+      // Toast
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('is-show'), 2200);
+      }
+
+      // Web Audio Synthesizer
+      let audioCtx = null;
+      function getAC() {
+        if (!soundEnabled) return null;
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          audioCtx = new AC();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+      function tone(f0, f1, dur, type = 'sine', vol = 0.08, delay = 0) {
+        const ac = getAC();
+        if (!ac) return;
+        const t = ac.currentTime + delay;
+        const o = ac.createOscillator();
+        const g = ac.createGain();
+        o.type = type;
+        o.frequency.setValueAtTime(f0, t);
+        if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(Math.max(50, f1), t + dur);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(vol, t + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        o.connect(g);
+        g.connect(ac.destination);
+        o.start(t);
+        o.stop(t + dur + 0.02);
+      }
+      const sfxJump = () => tone(310, 620, 0.11, 'triangle', 0.08);
+      const sfxStar = () => { tone(880, 1175, 0.07, 'sine', 0.07); tone(1175, 1568, 0.1, 'triangle', 0.06, 0.05); };
+      const sfxRight = () => { tone(523, 659, 0.09, 'triangle', 0.08); tone(659, 784, 0.12, 'triangle', 0.08, 0.07); };
+      const sfxWrong = () => { tone(240, 170, 0.16, 'sawtooth', 0.05); };
+      const sfxCrash = () => { tone(260, 95, 0.24, 'sawtooth', 0.06); };
+      const sfxFanfare = () => {
+        [523, 659, 784, 1047].forEach((f, i) => tone(f, f * 1.02, 0.2, 'triangle', 0.085, i * 0.085));
+      };
+
+      // Confetti burst engine
+      const confettiCanvas = document.getElementById('confettiCanvas');
+      const cCtx = confettiCanvas.getContext('2d');
+      let confettiPieces = [];
+      let confettiRunning = false;
+
+      function resizeConfetti() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        confettiCanvas.width = window.innerWidth * dpr;
+        confettiCanvas.height = window.innerHeight * dpr;
+        cCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      function burstConfetti(count = 70, originX = 0.5, originY = 0.45) {
+        const colors = ['#e11d64', '#f472b6', '#fb7185', '#fda4af', '#f59e0b', '#fcd34d', '#fbcfe8'];
+        const ox = window.innerWidth * originX;
+        const oy = window.innerHeight * originY;
+        for (let i = 0; i < count; i++) {
+          const ang = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.4;
+          const spd = 4 + Math.random() * 9;
+          confettiPieces.push({
+            x: ox,
+            y: oy,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 2,
+            w: 6 + Math.random() * 6,
+            h: 4 + Math.random() * 4,
+            rot: Math.random() * Math.PI * 2,
+            vr: (Math.random() - 0.5) * 0.28,
+            color: colors[i % colors.length],
+            life: 1.8 + Math.random() * 1.3,
+            maxLife: 3.1,
+          });
+        }
+        if (!confettiRunning) {
+          confettiRunning = true;
+          requestAnimationFrame(tickConfetti);
+        }
+      }
+      let lastConfettiTime = 0;
+      function tickConfetti(now) {
+        if (!lastConfettiTime) lastConfettiTime = now;
+        const dt = Math.min(0.05, (now - lastConfettiTime) / 1000);
+        lastConfettiTime = now;
+        cCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        for (let i = confettiPieces.length - 1; i >= 0; i--) {
+          const p = confettiPieces[i];
+          p.life -= dt;
+          if (p.life <= 0 || p.y > window.innerHeight + 30) {
+            confettiPieces.splice(i, 1);
+            continue;
+          }
+          p.vy += 13 * dt;
+          p.vx *= 0.99;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vr;
+          cCtx.save();
+          cCtx.globalAlpha = Math.min(1, p.life / 0.8);
+          cCtx.translate(p.x, p.y);
+          cCtx.rotate(p.rot);
+          cCtx.fillStyle = p.color;
+          cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          cCtx.restore();
+        }
+        if (confettiPieces.length) {
+          requestAnimationFrame(tickConfetti);
+        } else {
+          confettiRunning = false;
+          lastConfettiTime = 0;
+        }
+      }
+
+      // Stage Navigation
+      let currentStage = 'intro'; // intro | quiz | dino | unlock
+      function setStage(stage) {
+        currentStage = stage;
+        panels.forEach(p => p.classList.remove('is-visible'));
+        [stepQuiz, stepDino, stepUnlock].forEach(s => s.classList.remove('is-active', 'is-done'));
+        line1.classList.remove('is-full');
+        line2.classList.remove('is-full');
+
+        if (stage === 'intro') {
+          panelIntro.classList.add('is-visible');
+        } else if (stage === 'quiz') {
+          panelQuiz.classList.add('is-visible');
+          stepQuiz.classList.add('is-active');
+        } else if (stage === 'dino') {
+          panelDino.classList.add('is-visible');
+          stepQuiz.classList.add('is-done');
+          line1.classList.add('is-full');
+          stepDino.classList.add('is-active');
+          resizeDinoCanvas();
+          renderDinoFrame(0);
+        } else if (stage === 'unlock') {
+          panelUnlock.classList.add('is-visible');
+          stepQuiz.classList.add('is-done');
+          stepDino.classList.add('is-done');
+          line1.classList.add('is-full');
+          line2.classList.add('is-full');
+          stepUnlock.classList.add('is-active');
+        }
+      }
+
+      function applyGoalTexts() {
+        introTargetText.textContent = `${config.targetScore} 分`;
+        roadGoalSub.textContent = `目标 ${config.targetScore} 分`;
+        dinoGoalEl.textContent = String(config.targetScore);
+        overlayGoalText.textContent = String(config.targetScore);
+        dinoBestEl.textContent = String(bestScore);
+      }
+
+      // ---------- Stage 1: Quiz ----------
+      let quizIdx = 0;
+      let quizLocked = false;
+      const LETTERS = ['A', 'B', 'C', 'D'];
+
+      function renderQuestion() {
+        quizLocked = false;
+        const item = config.questions[quizIdx];
+        qBadge.textContent = `QUESTION ${quizIdx + 1} / 3`;
+        qDots.forEach((dot, i) => {
+          dot.classList.toggle('is-current', i === quizIdx);
+          dot.classList.toggle('is-done', i < quizIdx);
+        });
+        qTitle.textContent = item.q;
+        optionsGrid.innerHTML = '';
+
+        // re-trigger slide animation cleanly
+        quizBody.style.animation = 'none';
+        void quizBody.offsetWidth;
+        quizBody.style.animation = '';
+
+        item.options.forEach((text, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'opt-btn';
+          btn.innerHTML = `<span class="opt-key">${LETTERS[i]}</span><span></span>`;
+          btn.lastChild.textContent = text;
+          btn.addEventListener('click', () => handleOptionClick(i, btn));
+          optionsGrid.appendChild(btn);
+        });
+
+        fbText.className = 'fb-text';
+        fbText.textContent = '请选择你认为正确的选项，答错也可以再试。';
+      }
+
+      function handleOptionClick(idx, btn) {
+        if (quizLocked) return;
+        const item = config.questions[quizIdx];
+        if (idx === item.answer) {
+          quizLocked = true;
+          btn.classList.add('is-correct');
+          sfxRight();
+          burstConfetti(28, 0.5, 0.5);
+          fbText.className = 'fb-text is-ok';
+          fbText.textContent = quizIdx < 2 ? '答对啦！马上进入下一题～' : '三题全部答对！解锁跳跳龙挑战！';
+          setTimeout(() => {
+            if (quizIdx < 2) {
+              quizIdx += 1;
+              renderQuestion();
+            } else {
+              qDots.forEach(d => d.classList.add('is-done'));
+              prepareDinoStage();
+              setStage('dino');
+            }
+          }, 820);
+        } else {
+          btn.classList.remove('is-wrong');
+          void btn.offsetWidth;
+          btn.classList.add('is-wrong');
+          sfxWrong();
+          fbText.className = 'fb-text is-bad';
+          fbText.textContent = '好像不对哦，换一个选项试试～';
+        }
+      }
+
+      hintBtn.addEventListener('click', () => {
+        const item = config.questions[quizIdx];
+        fbText.className = 'fb-text';
+        fbText.textContent = `小提示：${item.hint}`;
+      });
+
+      // ---------- Stage 2: Chrome-Dino-style Game ----------
+      const LOGICAL_W = 600;
+      const LOGICAL_H = 240;
+      const GROUND_Y = 198;
+      const GRAVITY = 2150;
+      const JUMP_VEL = -715;
+
+      // game status: ready | playing | crashed | won
+      let dinoState = 'ready';
+      let dinoScore = 0;
+      let runSpeed = 290;
+      let distAccum = 0;
+      let spawnTimer = 1.05;
+      let starTimer = 2.2;
+      let legClock = 0;
+      let blinkClock = 0;
+      let duckHeld = false;
+      let jumpBuffer = 0;
+      let dinoLoopId = null;
+      let dinoLastTime = 0;
+      let dinoFlash = 0;
+      let dinoShake = 0;
+
+      const dino = {
+        x: 68,
+        y: GROUND_Y,
+        vy: 0,
+        w: 38,
+        h: 46,
+        grounded: true,
+        ducking: false,
+      };
+
+      let obstacles = [];
+      let stars = [];
+      let clouds = [
+        { x: 90, y: 42, s: 1.0, v: 24 },
+        { x: 280, y: 66, s: 0.8, v: 18 },
+        { x: 470, y: 36, s: 1.15, v: 29 },
+      ];
+      let nightStars = Array.from({ length: 18 }, () => ({
+        x: Math.random() * LOGICAL_W,
+        y: 16 + Math.random() * 92,
+        r: 1 + Math.random() * 1.4,
+        phase: Math.random() * Math.PI * 2,
+      }));
+      let groundOffset = 0;
+      let dinoParticles = [];
+
+      function getPalette() {
+        return { light: true };
+      }
+
+      function lerpColor(a, b, t) {
+        t = Math.max(0, Math.min(1, t));
+        return `rgb(${Math.round(a[0] + (b[0]-a[0])*t)}, ${Math.round(a[1] + (b[1]-a[1])*t)}, ${Math.round(a[2] + (b[2]-a[2])*t)})`;
+      }
+
+      function resizeDinoCanvas() {
+        const rect = dinoStage.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        dinoCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        dinoCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        dCtx.setTransform(dinoCanvas.width / LOGICAL_W, 0, 0, dinoCanvas.height / LOGICAL_H, 0, 0);
+      }
+
+      function updateDinoHUD() {
+        const shown = Math.floor(dinoScore);
+        dinoScoreEl.textContent = String(shown);
+        if (shown > bestScore) {
+          bestScore = shown;
+          writeJSON(BEST_KEY, bestScore);
+        }
+        dinoBestEl.textContent = String(bestScore);
+        const pct = Math.min(100, Math.round((shown / config.targetScore) * 100));
+        dinoProgressFill.style.width = `${pct}%`;
+        dinoPercentLabel.textContent = `${pct}%`;
+        const left = Math.max(0, config.targetScore - shown);
+        dinoProgressLabel.textContent = left > 0 ? `距离解锁最终答案还差 ${left} 分` : '已达标！正在开启答案！';
+      }
+
+      function resetDinoRun() {
+        dinoScore = 0;
+        runSpeed = 295;
+        distAccum = 0;
+        spawnTimer = 1.0;
+        starTimer = 1.9;
+        legClock = 0;
+        jumpBuffer = 0;
+        dinoFlash = 0;
+        dinoShake = 0;
+        obstacles = [];
+        stars = [];
+        dinoParticles = [];
+        dino.y = GROUND_Y;
+        dino.vy = 0;
+        dino.grounded = true;
+        dino.ducking = false;
+        updateDinoHUD();
+      }
+
+      function prepareDinoStage() {
+        resetDinoRun();
+        dinoState = 'ready';
+        dinoStartOverlay.classList.remove('is-hidden');
+        dinoOverOverlay.classList.add('is-hidden');
+        dinoWinOverlay.classList.add('is-hidden');
+        startDinoLoop();
+      }
+
+      function startDinoRun() {
+        getAC();
+        resetDinoRun();
+        dinoState = 'playing';
+        dinoStartOverlay.classList.add('is-hidden');
+        dinoOverOverlay.classList.add('is-hidden');
+        dinoWinOverlay.classList.add('is-hidden');
+        triggerJump();
+        startDinoLoop();
+      }
+
+      function startDinoLoop() {
+        if (dinoLoopId) return;
+        dinoLastTime = performance.now();
+        dinoLoopId = requestAnimationFrame(dinoTick);
+      }
+
+      function triggerJump() {
+        if (dinoState === 'ready' || dinoState === 'crashed') {
+          startDinoRun();
+          return;
+        }
+        if (dinoState !== 'playing') return;
+        jumpBuffer = 0.14;
+      }
+
+      function spawnDinoDust(x, y, count = 6, color = 'rgba(225, 29, 100, 0.28)') {
+        for (let i = 0; i < count; i++) {
+          dinoParticles.push({
+            x, y,
+            vx: -40 - Math.random() * 65,
+            vy: -25 - Math.random() * 55,
+            r: 2 + Math.random() * 3,
+            life: 0.3 + Math.random() * 0.25,
+            maxLife: 0.55,
+            color,
+          });
+        }
+      }
+
+      function spawnObstacle() {
+        const allowBird = dinoScore >= 65 && Math.random() < 0.34;
+        if (allowBird) {
+          const high = Math.random() < 0.55;
+          obstacles.push({
+            type: 'bird',
+            x: LOGICAL_W + 24,
+            y: high ? GROUND_Y - 56 : GROUND_Y - 28,
+            w: 42,
+            h: 24,
+            flap: Math.random() * Math.PI * 2,
+          });
+        } else {
+          const count = dinoScore > 45 && Math.random() < 0.4 ? (Math.random() < 0.45 ? 3 : 2) : 1;
+          const h = count === 1 ? (36 + Math.random() * 14) : (32 + Math.random() * 10);
+          const w = count === 1 ? 22 : count === 2 ? 38 : 50;
+          obstacles.push({
+            type: 'cactus',
+            count,
+            x: LOGICAL_W + 24,
+            y: GROUND_Y - h,
+            w,
+            h,
+          });
+        }
+      }
+
+      function spawnStar() {
+        const arcY = Math.random() < 0.55 ? GROUND_Y - 78 : GROUND_Y - 40;
+        stars.push({
+          x: LOGICAL_W + 30,
+          y: arcY,
+          r: 10,
+          phase: Math.random() * Math.PI * 2,
+        });
+      }
+
+      function rectsOverlap(a, b) {
+        return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+      }
+
+      function updateDino(dt) {
+        legClock += dt * (runSpeed / 260);
+        blinkClock += dt;
+
+        // Parallax clouds
+        clouds.forEach(c => {
+          c.x -= (dinoState === 'playing' ? c.v + runSpeed * 0.08 : c.v * 0.5) * dt;
+          if (c.x < -80) c.x = LOGICAL_W + 50 + Math.random() * 80;
+        });
+
+        // Update particles
+        for (let i = dinoParticles.length - 1; i >= 0; i--) {
+          const p = dinoParticles[i];
+          p.life -= dt;
+          if (p.life <= 0) { dinoParticles.splice(i, 1); continue; }
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vy += 180 * dt;
+        }
+
+        if (dinoShake > 0) dinoShake = Math.max(0, dinoShake - dt);
+        if (dinoFlash > 0) dinoFlash = Math.max(0, dinoFlash - dt);
+
+        if (dinoState !== 'playing') return;
+
+        // Speed ramp
+        runSpeed = Math.min(485, 295 + dinoScore * 0.62);
+        groundOffset = (groundOffset + runSpeed * dt) % 48;
+
+        // Score
+        dinoScore += dt * 13.5 * (runSpeed / 295);
+
+        // Jump buffer + physics
+        if (jumpBuffer > 0) {
+          jumpBuffer -= dt;
+          if (dino.grounded) {
+            dino.vy = JUMP_VEL;
+            dino.grounded = false;
+            jumpBuffer = 0;
+            sfxJump();
+            spawnDinoDust(dino.x + 12, GROUND_Y, 6);
+          }
+        }
+
+        dino.ducking = duckHeld;
+        const gravScale = (!dino.grounded && duckHeld) ? 2.4 : 1;
+        if (!dino.grounded) {
+          dino.vy += GRAVITY * gravScale * dt;
+          dino.y += dino.vy * dt;
+          if (dino.y >= GROUND_Y) {
+            dino.y = GROUND_Y;
+            dino.vy = 0;
+            dino.grounded = true;
+            spawnDinoDust(dino.x + 14, GROUND_Y, 5);
+          }
+        }
+
+        // Obstacles
+        spawnTimer -= dt;
+        if (spawnTimer <= 0) {
+          spawnObstacle();
+          const minGap = Math.max(0.72, 1.32 - (runSpeed - 295) / 550);
+          spawnTimer = minGap + Math.random() * 0.58;
+        }
+
+        starTimer -= dt;
+        if (starTimer <= 0) {
+          spawnStar();
+          starTimer = 2.1 + Math.random() * 1.9;
+        }
+
+        // Fair inner hitbox for dino
+        const dh = (dino.grounded && dino.ducking) ? 28 : 44;
+        const dw = (dino.grounded && dino.ducking) ? 46 : 30;
+        const dinoBox = {
+          x: dino.x + 6,
+          y: dino.y - dh + 4,
+          w: dw - 8,
+          h: dh - 6,
+        };
+
+        for (let i = obstacles.length - 1; i >= 0; i--) {
+          const o = obstacles[i];
+          o.x -= runSpeed * dt;
+          if (o.type === 'bird') o.flap += dt * 11;
+          if (o.x + o.w < -40) { obstacles.splice(i, 1); continue; }
+
+          const obsBox = o.type === 'bird'
+            ? { x: o.x + 6, y: o.y + 4, w: o.w - 12, h: o.h - 8 }
+            : { x: o.x + 4, y: o.y + 4, w: o.w - 8, h: o.h - 4 };
+
+          if (rectsOverlap(dinoBox, obsBox)) {
+            dinoState = 'crashed';
+            dinoShake = 0.25;
+            dinoFlash = 0.18;
+            sfxCrash();
+            updateDinoHUD();
+            dinoOverSub.textContent = `本次跑了 ${Math.floor(dinoScore)} 分（目标 ${config.targetScore} 分），再跳一次肯定行！`;
+            dinoOverOverlay.classList.remove('is-hidden');
+            return;
+          }
+        }
+
+        for (let i = stars.length - 1; i >= 0; i--) {
+          const s = stars[i];
+          s.x -= runSpeed * dt;
+          s.phase += dt * 6;
+          if (s.x < -30) { stars.splice(i, 1); continue; }
+          const starBox = { x: s.x - 12, y: s.y - 12, w: 24, h: 24 };
+          if (rectsOverlap(dinoBox, starBox)) {
+            dinoScore += 15;
+            sfxStar();
+            spawnDinoDust(s.x, s.y, 10, '#f59e0b');
+            stars.splice(i, 1);
+          }
+        }
+
+        updateDinoHUD();
+
+        // Check win!
+        if (dinoScore >= config.targetScore) {
+          dinoScore = config.targetScore;
+          lastDinoScore = Math.floor(dinoScore);
+          updateDinoHUD();
+          dinoState = 'won';
+          clearSeconds = Math.max(1, Math.round((performance.now() - runStartTime) / 1000));
+          dinoWinOverlay.classList.remove('is-hidden');
+          sfxFanfare();
+          burstConfetti(85, 0.5, 0.35);
+          setTimeout(() => {
+            unlockBestEl.textContent = String(bestScore);
+            unlockTimeEl.textContent = `${clearSeconds}s`;
+            finalTitleEl.textContent = config.finalTitle;
+            finalBodyEl.textContent = config.finalBody;
+            envelopeBox.classList.remove('is-open');
+            answerCard.classList.remove('is-revealed');
+            unlockHeading.textContent = '恭喜全部通关！点击拆开最终答案';
+            setStage('unlock');
+          }, 1150);
+        }
+      }
+
+      function drawDinoEntity(ctx, x, footY, duck, legT, crashed, blink) {
+        const bodyColor = getComputedStyle(document.documentElement).getPropertyValue('--pk-accent').trim() || '#e11d64';
+        const eyeBg = getComputedStyle(document.documentElement).getPropertyValue('--pk-accent-fg').trim() || '#ffffff';
+
+        ctx.save();
+        ctx.translate(x, footY);
+        ctx.fillStyle = bodyColor;
+
+        // Ground shadow
+        const heightOff = Math.max(0, GROUND_Y - footY);
+        ctx.save();
+        ctx.translate(20, heightOff + 2);
+        ctx.fillStyle = 'rgba(157, 23, 77, 0.16)';
+        const sw = Math.max(10, 20 - heightOff * 0.12);
+        ctx.beginPath();
+        ctx.ellipse(0, 0, sw, 3.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.fillStyle = bodyColor;
+        const bob = (dino.grounded && dinoState === 'playing') ? Math.sin(legT * 18) * 1.6 : 0;
+        ctx.translate(0, bob);
+
+        if (duck && dino.grounded) {
+          // Low ducking pose
+          ctx.beginPath();
+          ctx.roundRect(2, -25, 36, 17, 7);
+          ctx.fill();
+          // Extended head
+          ctx.beginPath();
+          ctx.roundRect(28, -28, 22, 15, 5);
+          ctx.fill();
+          // Tail
+          ctx.beginPath();
+          ctx.moveTo(4, -20);
+          ctx.lineTo(-9, -24);
+          ctx.lineTo(4, -12);
+          ctx.closePath();
+          ctx.fill();
+          // Eye
+          ctx.fillStyle = eyeBg;
+          ctx.fillRect(39, -24, 4, 4);
+        } else {
+          // Tail
+          ctx.beginPath();
+          ctx.moveTo(8, -24);
+          ctx.lineTo(-5, -31);
+          ctx.lineTo(-3, -20);
+          ctx.lineTo(8, -14);
+          ctx.closePath();
+          ctx.fill();
+          // Body
+          ctx.beginPath();
+          ctx.roundRect(6, -34, 22, 24, 7);
+          ctx.fill();
+          // Head
+          ctx.beginPath();
+          ctx.roundRect(14, -48, 26, 20, 6);
+          ctx.fill();
+          // Tiny arm
+          ctx.beginPath();
+          ctx.roundRect(25, -26, 9, 4, 2);
+          ctx.fill();
+          // Cute eye
+          if (crashed) {
+            ctx.strokeStyle = eyeBg;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(27, -43); ctx.lineTo(32, -38);
+            ctx.moveTo(32, -43); ctx.lineTo(27, -38);
+            ctx.stroke();
+          } else if (blink) {
+            ctx.fillStyle = eyeBg;
+            ctx.fillRect(27, -40, 5, 1.8);
+          } else {
+            ctx.fillStyle = eyeBg;
+            ctx.beginPath();
+            ctx.arc(29.5, -40, 2.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          // Smile notch
+          ctx.fillStyle = eyeBg;
+          ctx.globalAlpha = 0.55;
+          ctx.fillRect(31, -33, 9, 2);
+          ctx.globalAlpha = 1;
+        }
+
+        // Animated legs
+        ctx.fillStyle = bodyColor;
+        const step = dino.grounded && dinoState === 'playing' ? Math.sin(legT * 18) : 0;
+        const l1 = step > 0.1 ? -4 : 0;
+        const l2 = step < -0.1 ? -4 : 0;
+        ctx.beginPath();
+        ctx.roundRect(11, -12 + l1, 6, 12, 3);
+        ctx.roundRect(21, -12 + l2, 6, 12, 3);
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function renderDinoFrame(dt) {
+        const pal = getPalette();
+        const prog = Math.min(1, dinoScore / Math.max(1, config.targetScore));
+        // Subtle sakura cream -> warm blush peach progression
+        const dayTop = [255, 236, 243];
+        const dayBot = [255, 249, 246];
+        const duskTop = [254, 205, 222];
+        const duskBot = [255, 232, 220];
+
+        const skyGrad = dCtx.createLinearGradient(0, 0, 0, GROUND_Y);
+        skyGrad.addColorStop(0, lerpColor(dayTop, duskTop, prog));
+        skyGrad.addColorStop(1, lerpColor(dayBot, duskBot, prog));
+
+        dCtx.save();
+        if (dinoShake > 0) {
+          const m = (dinoShake / 0.25) * 5;
+          dCtx.translate((Math.random() - 0.5) * m * 2, (Math.random() - 0.5) * m * 2);
+        }
+
+        dCtx.fillStyle = skyGrad;
+        dCtx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+
+        // Twinkling golden sparkles appear as score nears target
+        const starAlpha = Math.max(0, (prog - 0.35) * 1.15);
+        if (starAlpha > 0.02) {
+          nightStars.forEach(st => {
+            const tw = 0.5 + 0.5 * Math.sin(blinkClock * 3 + st.phase);
+            dCtx.fillStyle = `rgba(245, 158, 11, ${starAlpha * tw})`;
+            dCtx.beginPath();
+            dCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+            dCtx.fill();
+          });
+        }
+
+        // Warm rosy sun orb
+        dCtx.save();
+        const orbX = 505 - prog * 18;
+        const orbY = 48 + Math.sin(prog * Math.PI) * -10;
+        dCtx.fillStyle = 'rgba(251, 146, 178, 0.24)';
+        dCtx.beginPath();
+        dCtx.arc(orbX, orbY, 27, 0, Math.PI * 2);
+        dCtx.fill();
+        dCtx.fillStyle = '#fbbf24';
+        dCtx.beginPath();
+        dCtx.arc(orbX, orbY, 15, 0, Math.PI * 2);
+        dCtx.fill();
+        dCtx.restore();
+
+        // Fluffy white clouds
+        dCtx.fillStyle = 'rgba(255, 255, 255, 0.88)';
+        clouds.forEach(c => {
+          dCtx.save();
+          dCtx.translate(c.x, c.y);
+          dCtx.scale(c.s, c.s);
+          dCtx.beginPath();
+          dCtx.roundRect(0, 0, 46, 13, 7);
+          dCtx.arc(16, 1, 9, Math.PI, 0);
+          dCtx.arc(30, 3, 7, Math.PI, 0);
+          dCtx.fill();
+          dCtx.restore();
+        });
+
+        // Distant rosy hills parallax
+        dCtx.fillStyle = 'rgba(225, 29, 100, 0.09)';
+        dCtx.beginPath();
+        dCtx.moveTo(0, GROUND_Y);
+        for (let x = 0; x <= LOGICAL_W; x += 20) {
+          const y = GROUND_Y - 22 - Math.sin((x + groundOffset * 0.4) * 0.015) * 14 - Math.cos(x * 0.008) * 8;
+          dCtx.lineTo(x, y);
+        }
+        dCtx.lineTo(LOGICAL_W, GROUND_Y);
+        dCtx.closePath();
+        dCtx.fill();
+
+        // Soft blush ground strip
+        dCtx.fillStyle = '#fce4ec';
+        dCtx.fillRect(0, GROUND_Y, LOGICAL_W, LOGICAL_H - GROUND_Y);
+        dCtx.strokeStyle = 'rgba(190, 24, 93, 0.22)';
+        dCtx.lineWidth = 2;
+        dCtx.beginPath();
+        dCtx.moveTo(0, GROUND_Y + 0.5);
+        dCtx.lineTo(LOGICAL_W, GROUND_Y + 0.5);
+        dCtx.stroke();
+
+        // Moving pebbles
+        dCtx.fillStyle = 'rgba(157, 23, 77, 0.16)';
+        for (let x = -groundOffset; x < LOGICAL_W + 48; x += 48) {
+          dCtx.fillRect(x + 8, GROUND_Y + 9, 8, 2.5);
+          dCtx.fillRect(x + 28, GROUND_Y + 18, 5, 2);
+          dCtx.fillRect(x + 40, GROUND_Y + 12, 3, 2);
+        }
+
+        // Collectible golden stars
+        stars.forEach(s => {
+          dCtx.save();
+          dCtx.translate(s.x, s.y + Math.sin(s.phase) * 4);
+          dCtx.rotate(Math.sin(s.phase * 0.7) * 0.25);
+          dCtx.fillStyle = 'rgba(245, 158, 11, 0.22)';
+          dCtx.beginPath();
+          dCtx.arc(0, 0, 14, 0, Math.PI * 2);
+          dCtx.fill();
+          dCtx.fillStyle = '#f59e0b';
+          dCtx.beginPath();
+          for (let i = 0; i < 10; i++) {
+            const rad = i % 2 === 0 ? 9 : 4.2;
+            const ang = (i * Math.PI) / 5 - Math.PI / 2;
+            if (i === 0) dCtx.moveTo(Math.cos(ang)*rad, Math.sin(ang)*rad);
+            else dCtx.lineTo(Math.cos(ang)*rad, Math.sin(ang)*rad);
+          }
+          dCtx.closePath();
+          dCtx.fill();
+          dCtx.restore();
+        });
+
+        // Obstacles in dusty plum/berry tones
+        obstacles.forEach(o => {
+          if (o.type === 'cactus') {
+            dCtx.fillStyle = '#8b4f69';
+            const n = o.count || 1;
+            const step = o.w / n;
+            for (let i = 0; i < n; i++) {
+              const cx = o.x + i * step + step * 0.5;
+              const ch = o.h - (i % 2 === 1 ? 6 : 0);
+              dCtx.beginPath();
+              dCtx.roundRect(cx - 5, GROUND_Y - ch, 10, ch, 5);
+              dCtx.fill();
+              // Arms
+              dCtx.beginPath();
+              dCtx.roundRect(cx - 10, GROUND_Y - ch * 0.65, 6, 4, 2);
+              dCtx.roundRect(cx - 10, GROUND_Y - ch * 0.85, 4, ch * 0.24, 2);
+              dCtx.roundRect(cx + 4, GROUND_Y - ch * 0.5, 6, 4, 2);
+              dCtx.roundRect(cx + 6, GROUND_Y - ch * 0.72, 4, ch * 0.25, 2);
+              dCtx.fill();
+            }
+          } else {
+            // Flying bird
+            const wingY = Math.sin(o.flap) * 9;
+            dCtx.fillStyle = '#9d4f73';
+            dCtx.beginPath();
+            dCtx.ellipse(o.x + 21, o.y + 13, 14, 7, 0, 0, Math.PI * 2);
+            dCtx.fill();
+            // Beak
+            dCtx.fillStyle = '#f59e0b';
+            dCtx.beginPath();
+            dCtx.moveTo(o.x + 8, o.y + 11);
+            dCtx.lineTo(o.x, o.y + 14);
+            dCtx.lineTo(o.x + 8, o.y + 17);
+            dCtx.closePath();
+            dCtx.fill();
+            // Wing
+            dCtx.fillStyle = '#7c3857';
+            dCtx.beginPath();
+            dCtx.moveTo(o.x + 17, o.y + 11);
+            dCtx.lineTo(o.x + 26, o.y + 11 - 12 + wingY);
+            dCtx.lineTo(o.x + 31, o.y + 13);
+            dCtx.closePath();
+            dCtx.fill();
+          }
+        });
+
+        // Dino
+        const isBlink = (blinkClock % 3.8) > 3.65;
+        drawDinoEntity(dCtx, dino.x, dino.y, dino.ducking, legClock, dinoState === 'crashed', isBlink);
+
+        // Dust / star particles
+        dinoParticles.forEach(p => {
+          dCtx.save();
+          dCtx.globalAlpha = Math.max(0, p.life / p.maxLife);
+          dCtx.fillStyle = p.color;
+          dCtx.beginPath();
+          dCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          dCtx.fill();
+          dCtx.restore();
+        });
+
+        // Subtle crash flash
+        if (dinoFlash > 0) {
+          dCtx.fillStyle = `rgba(225, 29, 72, ${(dinoFlash / 0.18) * 0.2})`;
+          dCtx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+        }
+
+        dCtx.restore();
+      }
+
+      function dinoTick(now) {
+        if (currentStage !== 'dino') {
+          dinoLoopId = null;
+          return;
+        }
+        const dt = Math.min(0.05, Math.max(0, (now - dinoLastTime) / 1000));
+        dinoLastTime = now;
+        updateDino(dt);
+        renderDinoFrame(dt);
+        dinoLoopId = requestAnimationFrame(dinoTick);
+      }
+
+      // Keyboard & touch bindings for dino
+      window.addEventListener('keydown', (e) => {
+        if (document.getElementById('editorModal').classList.contains('is-open')) return;
+        if (currentStage !== 'dino') return;
+        const k = e.key.toLowerCase();
+        if ([' ', 'arrowup', 'arrowdown', 'w', 's'].includes(k)) e.preventDefault();
+        if (k === ' ' || k === 'arrowup' || k === 'w') triggerJump();
+        if (k === 'arrowdown' || k === 's') duckHeld = true;
+      }, { passive: false });
+
+      window.addEventListener('keyup', (e) => {
+        const k = e.key.toLowerCase();
+        if (k === 'arrowdown' || k === 's') duckHeld = false;
+      });
+
+      dinoStage.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button')) return;
+        triggerJump();
+      });
+
+      jumpBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); triggerJump(); });
+      duckBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); duckHeld = true; });
+      duckBtn.addEventListener('pointerup', () => { duckHeld = false; });
+      duckBtn.addEventListener('pointerleave', () => { duckHeld = false; });
+      duckBtn.addEventListener('pointercancel', () => { duckHeld = false; });
+
+      dinoStartBtn.addEventListener('click', startDinoRun);
+      dinoRetryBtn.addEventListener('click', startDinoRun);
+
+      // ---------- Stage 3: Envelope Reveal ----------
+      function openEnvelope() {
+        if (envelopeBox.classList.contains('is-open')) return;
+        envelopeBox.classList.add('is-open');
+        sfxFanfare();
+        burstConfetti(100, 0.5, 0.42);
+        unlockHeading.textContent = '最终答案已揭晓';
+        setTimeout(() => {
+          answerCard.classList.add('is-revealed');
+        }, 320);
+      }
+
+      envelopeBox.addEventListener('click', openEnvelope);
+      envelopeBox.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEnvelope(); }
+      });
+
+      const noBtn = document.getElementById('noBtn');
+      const introNudge = document.getElementById('introNudge');
+      const nudgeLines = [
+        '嘴硬！其实你很想知道吧～',
+        '再想想，答案超级甜哦！',
+        '别装啦，快点左边揭晓吧～',
+      ];
+      let nudgeIdx = 0;
+
+      if (noBtn) {
+        noBtn.addEventListener('click', () => {
+          sfxWrong();
+          introNudge.textContent = nudgeLines[nudgeIdx % nudgeLines.length];
+          nudgeIdx += 1;
+          noBtn.style.animation = 'none';
+          void noBtn.offsetWidth;
+          noBtn.style.animation = 'shakeX 0.35s ease';
+          beginBtn.style.transform = 'scale(1.06)';
+          setTimeout(() => { beginBtn.style.transform = ''; }, 240);
+        });
+      }
+
+      // Top / stage buttons
+      beginBtn.addEventListener('click', () => {
+        getAC();
+        introNudge.textContent = '';
+        nudgeIdx = 0;
+        runStartTime = performance.now();
+        quizIdx = 0;
+        renderQuestion();
+        setStage('quiz');
+      });
+
+      soundToggleBtn.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        soundText.textContent = soundEnabled ? '音效 开' : '静音';
+      });
+
+      replayDinoBtn.addEventListener('click', () => {
+        runStartTime = performance.now();
+        prepareDinoStage();
+        setStage('dino');
+      });
+
+      restartAllBtn.addEventListener('click', () => {
+        introNudge.textContent = '';
+        nudgeIdx = 0;
+        setStage('intro');
+      });
+
+      // ---------- Customizer Modal ----------
+      const editorModal = document.getElementById('editorModal');
+      const editorFields = document.getElementById('editorFields');
+      const editBtn = document.getElementById('editBtn');
+      const closeEditorBtn = document.getElementById('closeEditorBtn');
+      const saveEditorBtn = document.getElementById('saveEditorBtn');
+      const resetDefaultBtn = document.getElementById('resetDefaultBtn');
+      const copyShareBtn = document.getElementById('copyShareBtn');
+
+      function openEditor() {
+        editorFields.innerHTML = '';
+
+        // Goal & Final Answer
+        const topGroup = document.createElement('div');
+        topGroup.className = 'field-group';
+        topGroup.innerHTML = `
+          <div class="field-group-title">通关目标与最终答案</div>
+          <label class="field-label">跳跳龙解锁分数（建议 100–500）
+            <input class="field-input" id="edTarget" type="number" min="50" max="2000" step="10" value="${config.targetScore}" />
+          </label>
+          <label class="field-label">最终答案标题
+            <input class="field-input" id="edFinalTitle" type="text" maxlength="60" />
+          </label>
+          <label class="field-label">最终答案内容（可写祝福、口令、暗号等）
+            <textarea class="field-textarea" id="edFinalBody" maxlength="500"></textarea>
+          </label>
+        `;
+        topGroup.querySelector('#edFinalTitle').value = config.finalTitle;
+        topGroup.querySelector('#edFinalBody').value = config.finalBody;
+        editorFields.appendChild(topGroup);
+
+        // 3 Questions
+        config.questions.forEach((item, idx) => {
+          const g = document.createElement('div');
+          g.className = 'field-group';
+          g.innerHTML = `
+            <div class="field-group-title">第 ${idx + 1} 题</div>
+            <label class="field-label">题目
+              <input class="field-input ed-q" data-i="${idx}" type="text" />
+            </label>
+            <div class="field-row">
+              <label class="field-label">选项 A <input class="field-input ed-opt" data-i="${idx}" data-o="0" type="text" /></label>
+              <label class="field-label">选项 B <input class="field-input ed-opt" data-i="${idx}" data-o="1" type="text" /></label>
+              <label class="field-label">选项 C <input class="field-input ed-opt" data-i="${idx}" data-o="2" type="text" /></label>
+              <label class="field-label">选项 D <input class="field-input ed-opt" data-i="${idx}" data-o="3" type="text" /></label>
+            </div>
+            <div class="field-row">
+              <label class="field-label">正确答案
+                <select class="field-select ed-ans" data-i="${idx}">
+                  <option value="0">选项 A</option>
+                  <option value="1">选项 B</option>
+                  <option value="2">选项 C</option>
+                  <option value="3">选项 D</option>
+                </select>
+              </label>
+              <label class="field-label">答错提示语
+                <input class="field-input ed-hint" data-i="${idx}" type="text" />
+              </label>
+            </div>
+          `;
+          g.querySelector('.ed-q').value = item.q;
+          item.options.forEach((opt, oi) => {
+            g.querySelector(`.ed-opt[data-o="${oi}"]`).value = opt;
+          });
+          g.querySelector('.ed-ans').value = String(item.answer);
+          g.querySelector('.ed-hint').value = item.hint;
+          editorFields.appendChild(g);
+        });
+
+        editorModal.classList.add('is-open');
+      }
+
+      function readEditorConfig() {
+        const next = {
+          targetScore: Math.max(50, Math.min(2000, Number(document.getElementById('edTarget').value) || 200)),
+          finalTitle: document.getElementById('edFinalTitle').value.trim() || DEFAULT_CONFIG.finalTitle,
+          finalBody: document.getElementById('edFinalBody').value.trim() || DEFAULT_CONFIG.finalBody,
+          questions: [0, 1, 2].map(i => ({
+            q: editorFields.querySelector(`.ed-q[data-i="${i}"]`).value.trim() || DEFAULT_CONFIG.questions[i].q,
+            options: [0, 1, 2, 3].map(o => editorFields.querySelector(`.ed-opt[data-i="${i}"][data-o="${o}"]`).value.trim() || DEFAULT_CONFIG.questions[i].options[o]),
+            answer: Number(editorFields.querySelector(`.ed-ans[data-i="${i}"]`).value) || 0,
+            hint: editorFields.querySelector(`.ed-hint[data-i="${i}"]`).value.trim() || DEFAULT_CONFIG.questions[i].hint,
+          })),
+        };
+        return normalizeConfig(next);
+      }
+
+      editBtn.addEventListener('click', openEditor);
+      editFromEndBtn.addEventListener('click', openEditor);
+      closeEditorBtn.addEventListener('click', () => editorModal.classList.remove('is-open'));
+      editorModal.addEventListener('click', (e) => {
+        if (e.target === editorModal) editorModal.classList.remove('is-open');
+      });
+
+      saveEditorBtn.addEventListener('click', () => {
+        config = readEditorConfig();
+        writeJSON(CONFIG_KEY, config);
+        applyGoalTexts();
+        editorModal.classList.remove('is-open');
+        if (currentStage === 'quiz') renderQuestion();
+        if (currentStage === 'unlock') {
+          finalTitleEl.textContent = config.finalTitle;
+          finalBodyEl.textContent = config.finalBody;
+        }
+        showToast('题目与最终答案已保存');
+      });
+
+      resetDefaultBtn.addEventListener('click', () => {
+        config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+        writeJSON(CONFIG_KEY, config);
+        applyGoalTexts();
+        openEditor();
+        showToast('已恢复默认题目');
+      });
+
+      copyShareBtn.addEventListener('click', async () => {
+        const next = readEditorConfig();
+        const url = `${location.href.split('#')[0]}#cfg=${encodeHashConfig(next)}`;
+        try {
+          await navigator.clipboard.writeText(url);
+          showToast('已复制带题目的分享链接');
+        } catch {
+          showToast('当前环境不支持自动复制，请保存后部署使用');
+        }
+      });
+
+      // Resize & theme sync
+      window.addEventListener('resize', () => {
+        resizeConfetti();
+        if (currentStage === 'dino') {
+          resizeDinoCanvas();
+          renderDinoFrame(0);
+        }
+      });
+      window.addEventListener('themechange', () => {
+        if (currentStage === 'dino') renderDinoFrame(0);
+      });
+      if (window.ResizeObserver) {
+        new ResizeObserver(() => {
+          if (currentStage === 'dino') {
+            resizeDinoCanvas();
+            renderDinoFrame(0);
+          }
+        }).observe(dinoStage);
+      }
+
+      // Init
+      resizeConfetti();
+      applyGoalTexts();
+      resizeDinoCanvas();
+      setStage('intro');
+    })();
+  </script>
+</body>
+</html>
